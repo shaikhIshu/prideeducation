@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online BCA | Lead Generation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #f5f5f5; color: #333; line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Container */
+    .container { max-width: 480px; margin: 0 auto; padding: 0 15px; }
+
+    /* Sticky Header */
+    header { position: sticky; top: 0; background: #fff; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 1000; }
+    header .logo { font-weight: 700; font-size: 18px; color: #e94f12; }
+    header .header-buttons a { margin-left: 10px; background: #1a73e8; color: #fff; padding: 8px 12px; border-radius: 5px; font-size: 14px; }
+
+    /* Hero Section */
+    .hero { text-align: center; padding: 30px 0; background: #2bcde2; color: #fff; border-radius: 0 0 15px 15px; }
+    .hero h1 { font-size: 24px; margin-bottom: 10px; font-weight: 700; }
+    .hero p { font-size: 16px; margin-bottom: 20px; }
+    .hero .cta-btn { display: inline-block; background: #ffcc00; color: #333; padding: 12px 20px; border-radius: 8px; font-weight: 700; }
+
+    /* Lead Form */
+    .lead-form { background: #fff; padding: 20px; margin: 20px 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .lead-form input, .lead-form select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    .lead-form button { width: 100%; padding: 12px; background: #1a73e8; color: #fff; font-weight: 700; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+
+    /* Section Headings */
+    section { margin-bottom: 25px; }
+    section h2 { font-size: 20px; margin-bottom: 15px; font-weight: 700; text-align: center; color: #1a73e8; }
+
+    /* Why Choose */
+    .features { display: flex; overflow-x: auto; padding-bottom: 10px; }
+    .feature-card { flex: 0 0 200px; background: #fff; margin-right: 15px; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; font-size: 14px; }
+
+    /* Accordion */
+    .accordion { background: #fff; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); overflow: hidden; margin: 10px 0; }
+    .accordion .accordion-item { border-bottom: 1px solid #ddd; }
+    .accordion .accordion-header { padding: 15px; cursor: pointer; font-weight: 700; background: #f7f7f7; }
+    .accordion .accordion-content { display: none; padding: 15px; background: #fff; font-size: 14px; }
+
+    /* Testimonials */
+    .testimonials { display: flex; overflow-x: auto; padding-bottom: 10px; }
+    .testimonial-card { flex: 0 0 250px; background: #fff; margin-right: 15px; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-size: 14px; }
+
+    /* Fees & CTA */
+    .fees { background: #fff; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .fees p { margin-bottom: 10px; font-weight: 700; }
+    .fees a { padding: 12px 20px; background: #ffcc00; color: #333; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; }
+
+    /* Sticky CTA Bottom */
+    .sticky-cta { position: fixed; bottom: 0; width: 100%; background: #1a73e8; display: flex; justify-content: space-around; padding: 12px 0; z-index: 1000; }
+    .sticky-cta a { color: #fff; font-weight: 700; background: #ffcc00; padding: 10px 15px; border-radius: 8px; text-align: center; flex: 1; margin: 0 5px; font-size: 16px; }
+
+    /* Mobile scroll smooth */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="logo">PRIDE Education</div>
+    <div class="header-buttons">
+      <a href="tel:+919673489856">Call</a>
+      <a href="https://wa.me/919673489856" target="_blank">WhatsApp</a>
+      <a href="#lead-form">Apply</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>PRIDE Education -Online & Distance Courses</h1>
+    <p>Learn Online UG & PG | Flexible Schedule for Students & Working Professionals</p>
+    <a href="#lead-form" class="cta-btn">Get Free Counseling</a>
+  </section>
+
+  <!-- Lead Form -->
+  <section id="lead-form" class="lead-form">
+    <h2>Apply Now</h2>
+    <form onsubmit="sendToWhatsApp(event)">
+
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="tel" name="phone" placeholder="Mobile Number" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <select name="status" required>
+        <option value="">I am a...</option>
+        <option value="student">Student</option>
+        <option value="working">Working Professional</option>
+      </select>
+      <select name="courses" required>
+        <option value="">Select Course</option>
+        <option value="BCA">BCA</option>
+        <option value="B.Com">B.Com</option>
+        <option value="BA">BA</option>
+        <option value="BBA">BBA</option>
+         
+        <option value="MCA">MCA</option>
+        <option value="M.Com">M.Com</option>
+        <option value="MA">MA</option>
+        <option value="MBA">MBA</option>
+        <option value="other">other</option>
+
+      </select>
+      <select name="university" required>
+        <option value="">Select University</option>
+        <option value="Andhara University">Andhara University</option>
+        <option value="Mangalyatan University">Mangalyatan University</option>
+      </select>
+
+      <input type="text" name="city" placeholder="City" required>
+      <button type="submit">Get Free Counseling</button>
+    </form>
+    <small>🔒 Your information is safe with us</small>
+  </section>
+
+  <!-- Why Choose -->
+  <section>
+    <h2>Why Choose Online Courses?</h2>
+    <div class="features">
+      <div class="feature-card">UGC / AICTE Approved</div>
+      <div class="feature-card">Live + Recorded Classes</div>
+      <div class="feature-card">Industry-Oriented Curriculum</div>
+      <div class="feature-card">Flexible Schedule</div>
+      <div class="feature-card">Affordable Fees + EMI</div>
+    </div>
+  </section>
+
+  <!-- Course Details Accordion -->
+  <section>
+    <h2>UG & PG Course Details</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">Duration & Eligibility</div>
+        <div class="accordion-content"> UG :-- 3 Years (6 Semesters) | 10+2 (Any Stream)  <br> PG :-- 2 Years (4 Semesters) | UG (Any Stream) </div>
+        
+     </div>
+      <div class="accordion-item">
+        <div class="accordion-header">Core Subjects</div>
+        <div class="accordion-content"> Computer | Commerce | Management | Languages | </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">Mode</div>
+        <div class="accordion-content">100% Online with Live & Recorded Classes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Opportunities -->
+  <section>
+    <h2>Career Opportunities</h2>
+    <div class="features">
+      <div class="feature-card">Software Developer</div>
+      <div class="feature-card">Web Developer</div>
+      <div class="feature-card">Data Analyst</div>
+      <div class="feature-card">System Administrator</div>
+      <div class="feature-card">IT Support Engineer</div>
+      <div class="feature-card">Hotel Management</div>
+      <div class="feature-card">Accountent</div>
+      <div class="feature-card">Finance</div>
+     
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <h2>What Our Students Say</h2>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <p>“I completed my Online BCA while working full-time. Flexible schedule allowed me to upskill and secure a promotion.”</p>
+        <strong>— Rahul Verma</strong>
+      </div>
+      <div class="testimonial-card">
+        <p>“As a 12th pass student, I started learning coding from scratch. Faculty and practical sessions helped me build my IT career.”</p>
+        <strong>— Priya Sharma</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fees & CTA -->
+  <section class="fees">
+    <h2>Address </h2>
+    <p>2nd Floor Above Trend Showroom ,Beside Indian Oil Petrol Pump , Rethi Bowli ,Pillar No. 44 Mehndipatnam HYD</p>
+ 
+    <p>Limited Scholarships Available – Apply Early!</p>
+    <a href="#lead-form">Apply</a>
+  </section>
+
+</div>
+
+
+<!-- Accordion JS -->
+<script>
+function sendToWhatsApp(e) {
+  e.preventDefault();
+
+  const name = document.querySelector('[name="name"]').value.trim();
+  const phone = document.querySelector('[name="phone"]').value.trim();
+  const email = document.querySelector('[name="email"]').value.trim();
+  const status = document.querySelector('[name="status"]').value;
+  const courses = document.querySelector('[name="courses"]').value;
+  const university = document.querySelector('[name="university"]').value;
+  const city = document.querySelector('[name="city"]').value.trim();
+
+  if (!name || !phone || !email || !status || !courses || !university || !city) {
+    alert("Please fill all details");
+    return;
+  }
+
+  const message =
+`📌 *Online BCA Lead*
+👤 Name: ${name}
+📞 Mobile: ${phone}
+📧 Email: ${email}
+🎓 Status: ${status}
+🎓 Courses: ${courses}
+🎓 University: ${university}
+📍 City: ${city}`;
+
+  const whatsappNumber = "919673489856"; // your number
+  const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+  setTimeout(() => {
+  alert("Thank you! Our counselor will contact you shortly.");
+}, 500);
+
+
+  window.open(url, "_blank");
+}
+document.addEventListener("DOMContentLoaded", function () {
+  const headers = document.querySelectorAll(".accordion-header");
+
+  headers.forEach(header => {
+    header.addEventListener("click", () => {
+      const content = header.nextElementSibling;
+
+      // Close all other accordion contents
+      document.querySelectorAll(".accordion-content").forEach(item => {
+        if (item !== content) {
+          item.style.display = "none";
+        }
+      });
+
+      // Toggle current
+      content.style.display =
+        content.style.display === "block" ? "none" : "block";
+    });
+  });
+});
+</script>
+
+
+</body>
+</html>
